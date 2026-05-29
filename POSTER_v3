@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Póster — Evolución del Criterio Ingenieril en Electrónica Analógica</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#eee;display:flex;justify-content:center;padding:20px;min-height:100vh;}
+  .poster{font-family:'IBM Plex Sans',sans-serif;background:#F8F6F0;width:680px;color:#1a1a1a;border:1px solid #ddd;}
+  .header{background:#0D1B2A;padding:10px 32px 12px;position:relative;overflow:hidden;}
+  .header::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;border:32px solid rgba(29,158,117,0.12);}
+  .course-tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;color:#1D9E75;text-transform:uppercase;display:flex;align-items:center;gap:8px;}
+  .course-tag::before{content:'';display:inline-block;width:20px;height:1px;background:#1D9E75;}
+  .poster-title{font-family:'Bebas Neue',sans-serif;font-size:26px;color:#fff;letter-spacing:1px;line-height:1.1;margin-top:6px;position:relative;z-index:1;}
+  .poster-title span{color:#1D9E75;}
+  .ecg-line{width:100%;height:36px;background:#0D1B2A;padding:0 32px;}
+  .body{padding:20px 24px;display:grid;gap:14px;}
+  .section-label{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2.5px;color:#1D9E75;text-transform:uppercase;margin-bottom:6px;}
+  .ruta-block{background:#0D1B2A;border-radius:8px;padding:16px 18px;}
+  .ruta-intro{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:1.5px;color:rgba(255,255,255,0.35);text-transform:uppercase;text-align:center;margin-bottom:16px;}
+  .timeline{display:flex;flex-direction:column;gap:0;position:relative;}
+  .tl-item{display:grid;grid-template-columns:46px 1fr;gap:0;position:relative;}
+  .tl-node{display:flex;flex-direction:column;align-items:center;padding-top:6px;position:relative;z-index:1;}
+  .tl-circle{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:16px;color:#fff;border:1.5px solid;flex-shrink:0;}
+  .tl-card{border-radius:6px;border:0.5px solid;margin-bottom:10px;display:grid;grid-template-columns:1fr 112px;overflow:hidden;}
+  .tl-card-content{padding:10px 10px 10px 12px;}
+  .tl-card-img{border-left:0.5px solid;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;min-height:120px;}
+  .img-placeholder-text{font-family:'IBM Plex Mono',monospace;font-size:7px;letter-spacing:0.5px;text-align:center;opacity:0.45;line-height:1.4;padding:0 6px;}
+  .tl-card-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:6px;gap:6px;}
+  .tl-card-title{font-size:11px;font-weight:600;line-height:1.3;flex:1;}
+  .tl-badge{font-family:'IBM Plex Mono',monospace;font-size:7px;font-weight:500;padding:2px 6px;border-radius:3px;white-space:nowrap;flex-shrink:0;}
+  .capacidad-row{display:flex;align-items:flex-start;gap:5px;margin-bottom:5px;}
+  .cap-icon{width:15px;height:15px;border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-size:8px;font-weight:700;}
+  .cap-text{font-size:9px;line-height:1.45;font-weight:400;}
+  .met-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px;}
+  .met-tag{font-family:'IBM Plex Mono',monospace;font-size:7px;padding:2px 5px;border-radius:10px;border:0.5px solid;}
+  .competencias-box{background:#fff;border:0.5px solid #ddd;border-radius:8px;padding:14px 16px;}
+  .comp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px;}
+  .comp-item{background:#F8F6F0;border-radius:5px;padding:8px;text-align:center;border:0.5px solid #e0ddd5;}
+  .comp-num{font-family:'Bebas Neue',sans-serif;font-size:22px;line-height:1;margin-bottom:2px;}
+  .comp-label{font-size:8.5px;font-weight:500;line-height:1.3;color:#444;}
+  .comp-sub{font-size:7.5px;font-weight:300;color:#777;margin-top:2px;line-height:1.3;}
+  .rel-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .rel-panel{border-radius:8px;padding:12px 14px;}
+  .conclusions-box{background:#0D1B2A;border-radius:8px;padding:16px 18px;}
+  .conclusions-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px;}
+  .conclusion-item{border-left:2px solid #1D9E75;padding-left:8px;}
+  .conclusion-title{font-size:10px;font-weight:600;color:#fff;margin-bottom:3px;}
+  .conclusion-text{font-size:8.5px;color:rgba(255,255,255,0.6);line-height:1.5;font-weight:300;}
+  .footer{background:#0a1520;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;}
+  .footer-left{font-family:'IBM Plex Mono',monospace;font-size:8.5px;color:rgba(255,255,255,0.35);letter-spacing:0.5px;line-height:1.6;}
+  .footer-right{display:flex;flex-direction:column;align-items:flex-end;gap:3px;}
+  .ref-item{font-family:'IBM Plex Mono',monospace;font-size:7.5px;color:rgba(255,255,255,0.3);line-height:1.4;text-align:right;}
+  .c1{background:#E1F5EE;border-color:#5DCAA5;} .c1-img{border-color:#5DCAA5;background:#d0f0e4;} .c1-t{color:#085041;} .c1-b{background:#085041;color:#E1F5EE;} .c1-circle{background:#085041;border-color:#1D9E75;} .c1-icon{background:#085041;color:#9FE1CB;}
+  .c2{background:#E6F1FB;border-color:#85B7EB;} .c2-img{border-color:#85B7EB;background:#d4e9f7;} .c2-t{color:#0C447C;} .c2-b{background:#0C447C;color:#E6F1FB;} .c2-circle{background:#0C447C;border-color:#378ADD;} .c2-icon{background:#0C447C;color:#B5D4F4;}
+  .c3{background:#FAEEDA;border-color:#EF9F27;} .c3-img{border-color:#EF9F27;background:#f5ddb0;} .c3-t{color:#633806;} .c3-b{background:#633806;color:#FAEEDA;} .c3-circle{background:#633806;border-color:#EF9F27;} .c3-icon{background:#633806;color:#FAC775;}
+  .c4{background:#EEEDFE;border-color:#AFA9EC;} .c4-img{border-color:#AFA9EC;background:#dedcf9;} .c4-t{color:#3C3489;} .c4-b{background:#3C3489;color:#EEEDFE;} .c4-circle{background:#3C3489;border-color:#7F77DD;} .c4-icon{background:#3C3489;color:#CECBF6;}
+  .c5{background:#FAECE7;border-color:#F0997B;} .c5-img{border-color:#F0997B;background:#f5d0c2;} .c5-t{color:#712B13;} .c5-b{background:#712B13;color:#FAECE7;} .c5-circle{background:#712B13;border-color:#D85A30;} .c5-icon{background:#712B13;color:#F5C4B3;}
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="header">
+    <div class="course-tag">Electrónica Analógica &nbsp;·&nbsp; Ingeniería Electrónica</div>
+    <div class="poster-title">Evolución del <span>Criterio Ingenieril</span> en Electrónica Analógica</div>
+  </div>
+  <div class="ecg-line">
+    <svg width="100%" height="36" viewBox="0 0 640 36" preserveAspectRatio="none">
+      <polyline points="0,22 40,22 55,22 65,8 75,28 85,4 95,22 110,22 130,18 140,22 160,22 200,22 215,22 225,8 235,28 245,4 255,22 270,22 290,18 300,22 320,22 360,22 375,22 385,8 395,28 405,4 415,22 430,22 450,18 460,22 480,22 520,22 535,22 545,8 555,28 565,4 575,22 590,22 610,18 620,22 640,22" fill="none" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="body">
+
+    <!-- CONTEXTO -->
+    <div>
+      <div class="section-label">Contexto del curso</div>
+      <svg width="100%" height="110" viewBox="0 0 632 110" style="display:block;background:#0D1B2A;border-radius:8px;">
+        <defs><marker id="arrowCtx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+        <polygon points="30,32 30,78 82,55" fill="none" stroke="#1D9E75" stroke-width="1.2"/>
+        <line x1="18" y1="42" x2="30" y2="42" stroke="#1D9E75" stroke-width="1" opacity="0.7"/>
+        <line x1="18" y1="68" x2="30" y2="68" stroke="#1D9E75" stroke-width="1" opacity="0.7"/>
+        <line x1="82" y1="55" x2="115" y2="55" stroke="#1D9E75" stroke-width="1.2" opacity="0.9" marker-end="url(#arrowCtx)"/>
+        <text x="24" y="40" font-family="monospace" font-size="8" fill="#1D9E75" opacity="0.7">+</text>
+        <text x="24" y="72" font-family="monospace" font-size="8" fill="#1D9E75" opacity="0.7">−</text>
+        <text x="50" y="97" text-anchor="middle" font-family="monospace" font-size="8" fill="rgba(255,255,255,0.4)">Amplificador</text>
+        <circle cx="168" cy="55" r="34" fill="none" stroke="#1D9E75" stroke-width="1.2"/>
+        <circle cx="168" cy="55" r="22" fill="rgba(29,158,117,0.08)" stroke="#1D9E75" stroke-width="0.5" stroke-dasharray="3,3"/>
+        <text x="168" y="26" text-anchor="middle" font-family="monospace" font-size="9" fill="#1D9E75" font-weight="500">C</text>
+        <text x="198" y="59" text-anchor="middle" font-family="monospace" font-size="9" fill="#1D9E75" font-weight="500">D</text>
+        <text x="168" y="87" text-anchor="middle" font-family="monospace" font-size="9" fill="#1D9E75" font-weight="500">I</text>
+        <text x="138" y="59" text-anchor="middle" font-family="monospace" font-size="9" fill="#1D9E75" font-weight="500">O</text>
+        <path d="M150,26 Q130,20 133,40" fill="none" stroke="#1D9E75" stroke-width="0.8" opacity="0.5" marker-end="url(#arrowCtx)"/>
+        <path d="M196,70 Q205,82 185,87" fill="none" stroke="#1D9E75" stroke-width="0.8" opacity="0.5" marker-end="url(#arrowCtx)"/>
+        <text x="168" y="53" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(255,255,255,0.35)">Concebir</text>
+        <text x="168" y="62" text-anchor="middle" font-family="monospace" font-size="7" fill="rgba(255,255,255,0.35)">Diseñar·Impl·Op</text>
+        <line x1="202" y1="55" x2="235" y2="55" stroke="#1D9E75" stroke-width="1.2" opacity="0.9" marker-end="url(#arrowCtx)"/>
+        <rect x="238" y="20" width="162" height="70" rx="6" fill="rgba(29,158,117,0.07)" stroke="#1D9E75" stroke-width="1"/>
+        <rect x="252" y="30" width="28" height="48" rx="3" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
+        <rect x="255" y="34" width="22" height="32" rx="1" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.25)" stroke-width="0.5"/>
+        <circle cx="266" cy="73" r="2" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
+        <circle cx="356" cy="38" r="9" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
+        <line x1="356" y1="47" x2="356" y2="68" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
+        <line x1="356" y1="52" x2="342" y2="60" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
+        <line x1="356" y1="52" x2="370" y2="60" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
+        <line x1="356" y1="68" x2="348" y2="82" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
+        <line x1="356" y1="68" x2="364" y2="82" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
+        <path d="M288,53 Q319,43 340,51" fill="none" stroke="#1D9E75" stroke-width="0.8" stroke-dasharray="3,2" opacity="0.7"/>
+        <circle cx="314" cy="47" r="1.5" fill="#1D9E75" opacity="0.7"/>
+        <text x="319" y="100" text-anchor="middle" font-family="monospace" font-size="8" fill="rgba(255,255,255,0.4)">Usuario real</text>
+        <line x1="400" y1="55" x2="428" y2="55" stroke="#1D9E75" stroke-width="1.2" opacity="0.9" marker-end="url(#arrowCtx)"/>
+        <polyline points="434,55 446,55 452,43 458,55 468,55 474,50 480,55 486,55 490,20 494,72 498,55 510,55 518,45 526,55 542,55 580,55 610,55 632,55" fill="none" stroke="#1D9E75" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="452" y="39" text-anchor="middle" font-family="monospace" font-size="7" fill="#AFA9EC">P</text>
+        <text x="474" y="47" text-anchor="middle" font-family="monospace" font-size="7" fill="#EF9F27">Q</text>
+        <text x="490" y="16" text-anchor="middle" font-family="monospace" font-size="7" fill="#F0997B">R</text>
+        <text x="496" y="82" text-anchor="middle" font-family="monospace" font-size="7" fill="#85B7EB">S</text>
+        <text x="518" y="41" text-anchor="middle" font-family="monospace" font-size="7" fill="#5DCAA5">T</text>
+        <text x="530" y="100" text-anchor="middle" font-family="monospace" font-size="8" fill="rgba(255,255,255,0.4)">Señal ECG</text>
+      </svg>
+    </div>
+
+    <!-- RUTA -->
+    <div>
+      <div class="section-label">Ruta progresiva de formación en diseño electrónico</div>
+      <div class="ruta-block">
+        <div class="ruta-intro">Cada proyecto formó una capacidad — juntas constituyen el criterio de un ingeniero de diseño</div>
+        <div style="position:relative;">
+          <svg style="position:absolute;left:5px;top:0;width:36px;height:100%;pointer-events:none;overflow:visible;" viewBox="0 0 36 600" preserveAspectRatio="none">
+            <defs><marker id="arrTL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="rgba(29,158,117,0.5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+            <path d="M18,38 C6,60 30,80 18,102" fill="none" stroke="rgba(29,158,117,0.45)" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrTL)"/>
+            <path d="M18,152 C6,174 30,194 18,216" fill="none" stroke="rgba(29,158,117,0.45)" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrTL)"/>
+            <path d="M18,266 C6,288 30,308 18,330" fill="none" stroke="rgba(29,158,117,0.45)" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrTL)"/>
+            <path d="M18,380 C6,402 30,422 18,444" fill="none" stroke="rgba(29,158,117,0.45)" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrTL)"/>
+          </svg>
+          <div class="timeline">
+            <!-- P1 -->
+            <div class="tl-item">
+              <div class="tl-node"><div class="tl-circle c1-circle">1</div></div>
+              <div class="tl-card c1">
+                <div class="tl-card-content">
+                  <div class="tl-card-header"><div class="tl-card-title c1-t">Apropiación técnica &amp; cultura de documentación</div><span class="tl-badge c1-b">Fundamentos</span></div>
+                  <div class="capacidad-row"><div class="cap-icon c1-icon">▶</div><div class="cap-text c1-t"><strong>Capacidad formada:</strong> Comprender la brecha entre el modelo ideal y el comportamiento real de un componente analógico, y documentar esa brecha con rigor técnico.</div></div>
+                  <div class="capacidad-row"><div class="cap-icon" style="background:#E1F5EE;color:#085041;border:0.5px solid #5DCAA5;">→</div><div class="cap-text c1-t">Caracterización de BW y Slew Rate. 5 aplicaciones avanzadas con Op-Amps. Documentación LaTeX con CircuiTikZ.</div></div>
+                  <div class="met-tags"><span class="met-tag" style="border-color:#0F6E56;color:#085041;background:#9FE1CB;">Análisis experimental</span><span class="met-tag" style="border-color:#0F6E56;color:#085041;background:#9FE1CB;">Trabajo colaborativo</span><span class="met-tag" style="border-color:#0F6E56;color:#085041;background:#9FE1CB;">Documentación técnica</span><span class="met-tag" style="border-color:#0F6E56;color:#085041;background:#9FE1CB;">LaTeX / CircuiTikZ</span></div>
+                </div>
+                <div class="tl-card-img c1-img"><div style="font-size:22px;opacity:0.3;">🖼</div><div class="img-placeholder-text c1-t">Imagen<br>del proyecto</div></div>
+              </div>
+            </div>
+            <!-- P2 -->
+            <div class="tl-item">
+              <div class="tl-node"><div class="tl-circle c2-circle">2</div></div>
+              <div class="tl-card c2">
+                <div class="tl-card-content">
+                  <div class="tl-card-header"><div class="tl-card-title c2-t">Concepción de ideas a partir de problemas reales</div><span class="tl-badge c2-b">Diseño centrado</span></div>
+                  <div class="capacidad-row"><div class="cap-icon c2-icon">▶</div><div class="cap-text c2-t"><strong>Capacidad formada:</strong> Identificar necesidades reales del entorno, formular propuestas de valor y construir un producto mínimo viable que las valide con usuarios reales.</div></div>
+                  <div class="capacidad-row"><div class="cap-icon" style="background:#E6F1FB;color:#0C447C;border:0.5px solid #85B7EB;">→</div><div class="cap-text c2-t">Investigación de campo en 6+ laboratorios. MVP de instrumentación analógica. Fabricación en CNC. Validación con usuarios y decisión de pivote.</div></div>
+                  <div class="met-tags"><span class="met-tag" style="border-color:#185FA5;color:#0C447C;background:#B5D4F4;">Lean Startup</span><span class="met-tag" style="border-color:#185FA5;color:#0C447C;background:#B5D4F4;">Ciclo crear-medir-aprender</span><span class="met-tag" style="border-color:#185FA5;color:#0C447C;background:#B5D4F4;">Empatía con usuario</span><span class="met-tag" style="border-color:#185FA5;color:#0C447C;background:#B5D4F4;">Prototipado rápido</span></div>
+                </div>
+                <div class="tl-card-img c2-img"><div style="font-size:22px;opacity:0.3;">🖼</div><div class="img-placeholder-text c2-t">Imagen<br>del proyecto</div></div>
+              </div>
+            </div>
+            <!-- P3 -->
+            <div class="tl-item">
+              <div class="tl-node"><div class="tl-circle c3-circle">3</div></div>
+              <div class="tl-card c3">
+                <div class="tl-card-content">
+                  <div class="tl-card-header"><div class="tl-card-title c3-t">Especificación técnica para fabricación profesional</div><span class="tl-badge c3-b">Comunicación técnica</span></div>
+                  <div class="capacidad-row"><div class="cap-icon c3-icon">▶</div><div class="cap-text c3-t"><strong>Capacidad formada:</strong> Traducir un diseño electrónico en un conjunto de especificaciones que un fabricante industrial pueda reproducir, optimizando costo y calidad.</div></div>
+                  <div class="capacidad-row"><div class="cap-icon" style="background:#FAEEDA;color:#633806;border:0.5px solid #EF9F27;">→</div><div class="cap-text c3-t">Flujo completo EasyEDA: esquemático → layout → DRC → Gerbers. DFM aplicado. BOM con referencias comerciales. Costo &lt;20 USD.</div></div>
+                  <div class="met-tags"><span class="met-tag" style="border-color:#854F0B;color:#633806;background:#FAC775;">DFM</span><span class="met-tag" style="border-color:#854F0B;color:#633806;background:#FAC775;">DRC</span><span class="met-tag" style="border-color:#854F0B;color:#633806;background:#FAC775;">Manufactura industrial</span><span class="met-tag" style="border-color:#854F0B;color:#633806;background:#FAC775;">Optimización de costo</span></div>
+                </div>
+                <div class="tl-card-img c3-img"><div style="font-size:22px;opacity:0.3;">🖼</div><div class="img-placeholder-text c3-t">Imagen<br>del proyecto</div></div>
+              </div>
+            </div>
+            <!-- P4 -->
+            <div class="tl-item">
+              <div class="tl-node"><div class="tl-circle c4-circle">4</div></div>
+              <div class="tl-card c4">
+                <div class="tl-card-content">
+                  <div class="tl-card-header"><div class="tl-card-title c4-t">Investigación y definición de requisitos de sistema</div><span class="tl-badge c4-b">Definición</span></div>
+                  <div class="capacidad-row"><div class="cap-icon c4-icon">▶</div><div class="cap-text c4-t"><strong>Capacidad formada:</strong> Investigar un dominio (bioseñales), descomponer un sistema complejo en módulos con requisitos claros y definir el modelo conceptual antes de construir.</div></div>
+                  <div class="capacidad-row"><div class="cap-icon" style="background:#EEEDFE;color:#3C3489;border:0.5px solid #AFA9EC;">→</div><div class="cap-text c4-t">Caracterización ECG: ondas P·Q·R·S·T. Selección de ≥3 anomalías con descripción paramétrica. Diagrama de bloques con módulos asignados.</div></div>
+                  <div class="met-tags"><span class="met-tag" style="border-color:#534AB7;color:#3C3489;background:#CECBF6;">Modelado sistémico</span><span class="met-tag" style="border-color:#534AB7;color:#3C3489;background:#CECBF6;">Definición de requisitos</span><span class="met-tag" style="border-color:#534AB7;color:#3C3489;background:#CECBF6;">Descomposición funcional</span></div>
+                </div>
+                <div class="tl-card-img c4-img"><div style="font-size:22px;opacity:0.3;">🖼</div><div class="img-placeholder-text c4-t">Imagen<br>del proyecto</div></div>
+              </div>
+            </div>
+            <!-- P5 -->
+            <div class="tl-item">
+              <div class="tl-node"><div class="tl-circle c5-circle">5</div></div>
+              <div class="tl-card c5">
+                <div class="tl-card-content">
+                  <div class="tl-card-header"><div class="tl-card-title c5-t">Implementación, validación y proyección a fabricación</div><span class="tl-badge c5-b">Cierre del ciclo</span></div>
+                  <div class="capacidad-row"><div class="cap-icon c5-icon">▶</div><div class="cap-text c5-t"><strong>Capacidad formada:</strong> Materializar un modelo conceptual en un prototipo funcional, validarlo con instrumentación real y documentarlo para reproducción industrial.</div></div>
+                  <div class="capacidad-row"><div class="cap-icon" style="background:#FAECE7;color:#712B13;border:0.5px solid #F0997B;">→</div><div class="cap-text c5-t">Prototipo PCB sintetizador ECG. Validación en osciloscopio: señal normal y ≥3 anomalías. Paquete de fabricación: Gerbers, BOM, esquemático final.</div></div>
+                  <div class="met-tags"><span class="met-tag" style="border-color:#993C1D;color:#712B13;background:#F5C4B3;">Validación experimental</span><span class="met-tag" style="border-color:#993C1D;color:#712B13;background:#F5C4B3;">Iteración de diseño</span><span class="met-tag" style="border-color:#993C1D;color:#712B13;background:#F5C4B3;">Documentación para fabricación</span></div>
+                </div>
+                <div class="tl-card-img c5-img"><div style="font-size:22px;opacity:0.3;">🖼</div><div class="img-placeholder-text c5-t">Imagen<br>del proyecto</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAPACIDADES -->
+    <div>
+      <div class="section-label">Capacidades consolidadas al cierre del semestre</div>
+      <div class="competencias-box">
+        <div style="font-size:10px;color:#555;line-height:1.6;font-weight:300;margin-bottom:10px;">La ruta de cinco proyectos no produce solo un prototipo — produce un ingeniero capaz de recorrer el ciclo completo de diseño electrónico: desde la tecnología hasta el usuario, desde el concepto hasta la fabricación.</div>
+        <div class="comp-grid">
+          <div class="comp-item"><div class="comp-num" style="color:#0F6E56;">01</div><div class="comp-label">Análisis de sistemas reales</div><div class="comp-sub">Medir, comparar y justificar desviaciones entre modelo y realidad</div></div>
+          <div class="comp-item"><div class="comp-num" style="color:#185FA5;">02</div><div class="comp-label">Diseño centrado en el problema</div><div class="comp-sub">Identificar necesidades antes de proponer soluciones técnicas</div></div>
+          <div class="comp-item"><div class="comp-num" style="color:#854F0B;">03</div><div class="comp-label">Especificación para fabricación</div><div class="comp-sub">Comunicar diseños con el lenguaje de la industria</div></div>
+          <div class="comp-item"><div class="comp-num" style="color:#712B13;">04</div><div class="comp-label">Prototipado y validación</div><div class="comp-sub">Construir, medir y documentar con rigor de ingeniería</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJE CENTRAL -->
+    <div>
+      <div class="section-label">Eje central: aprendizaje técnico &amp; metodología de diseño</div>
+      <div class="rel-grid">
+        <div class="rel-panel" style="background:#0D1B2A;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;color:#1D9E75;text-transform:uppercase;margin-bottom:8px;">Proceso de diseño recorrido</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;align-items:center;gap:8px;"><div style="width:7px;height:7px;border-radius:50%;background:#1D9E75;flex-shrink:0;"></div><div style="font-size:9.5px;color:rgba(255,255,255,0.8);line-height:1.4;"><strong style="color:#1D9E75;">Comprender</strong> la tecnología y sus límites reales</div></div>
+            <div style="display:flex;align-items:center;gap:8px;"><div style="width:7px;height:7px;border-radius:50%;background:#378ADD;flex-shrink:0;"></div><div style="font-size:9.5px;color:rgba(255,255,255,0.8);line-height:1.4;"><strong style="color:#378ADD;">Identificar</strong> problemas y necesidades del entorno</div></div>
+            <div style="display:flex;align-items:center;gap:8px;"><div style="width:7px;height:7px;border-radius:50%;background:#EF9F27;flex-shrink:0;"></div><div style="font-size:9.5px;color:rgba(255,255,255,0.8);line-height:1.4;"><strong style="color:#EF9F27;">Especificar</strong> soluciones para fabricación industrial</div></div>
+            <div style="display:flex;align-items:center;gap:8px;"><div style="width:7px;height:7px;border-radius:50%;background:#7F77DD;flex-shrink:0;"></div><div style="font-size:9.5px;color:rgba(255,255,255,0.8);line-height:1.4;"><strong style="color:#7F77DD;">Formular</strong> modelos y descomponer en requisitos</div></div>
+            <div style="display:flex;align-items:center;gap:8px;"><div style="width:7px;height:7px;border-radius:50%;background:#D85A30;flex-shrink:0;"></div><div style="font-size:9.5px;color:rgba(255,255,255,0.8);line-height:1.4;"><strong style="color:#D85A30;">Prototipar, validar y mejorar</strong> con instrumentación real</div></div>
+          </div>
+        </div>
+        <div class="rel-panel" style="background:#EAF3DE;border:0.5px solid #97C459;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;color:#3B6D11;text-transform:uppercase;margin-bottom:8px;">Metodologías integradas</div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div style="background:#fff;border:0.5px solid #97C459;border-radius:5px;padding:7px 9px;"><div style="font-size:10px;font-weight:600;color:#27500A;margin-bottom:2px;">Lean Startup</div><div style="font-size:9px;color:#3B6D11;font-weight:300;line-height:1.4;">Ciclo crear-medir-aprender aplicado al diseño electrónico. El pivote como herramienta de diseño, no como fracaso.</div></div>
+            <div style="background:#fff;border:0.5px solid #97C459;border-radius:5px;padding:7px 9px;"><div style="font-size:10px;font-weight:600;color:#27500A;margin-bottom:2px;">CDIO — Concebir, Diseñar, Implementar, Operar</div><div style="font-size:9px;color:#3B6D11;font-weight:300;line-height:1.4;">Marco pedagógico que articula los cinco proyectos como etapas de un mismo ciclo de formación en ingeniería.</div></div>
+            <div style="background:#fff;border:0.5px solid #97C459;border-radius:5px;padding:7px 9px;"><div style="font-size:10px;font-weight:600;color:#27500A;margin-bottom:2px;">DFM / DRC — Diseño para fabricación</div><div style="font-size:9px;color:#3B6D11;font-weight:300;line-height:1.4;">Las restricciones industriales como criterio de calidad: un diseño que no puede fabricarse no está terminado.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONCLUSIONES -->
+    <div class="conclusions-box">
+      <div class="section-label" style="color:#5DCAA5;">Conclusiones</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:#fff;letter-spacing:0.5px;margin-bottom:10px;">Síntesis de aportes del semestre</div>
+      <div class="conclusions-grid">
+        <div class="conclusion-item"><div class="conclusion-title">Una ruta, no una lista de proyectos</div><div class="conclusion-text">Cada proyecto fue un eslabón de formación: desde la apropiación técnica hasta la implementación real. La secuencia construyó criterio ingenieril, no solo habilidades aisladas.</div></div>
+        <div class="conclusion-item"><div class="conclusion-title">Tecnología + metodología = criterio</div><div class="conclusion-text">El dominio técnico del Op-Amp y del ECG solo adquirió valor cuando se articuló con metodologías de diseño que orientaron las decisiones hacia problemas reales.</div></div>
+        <div class="conclusion-item"><div class="conclusion-title">Del concepto a la fabricación</div><div class="conclusion-text">El sintetizador ECG no es solo el producto final — es la evidencia de que el ciclo completo de ingeniería fue recorrido: concebir, diseñar, implementar y operar.</div></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="footer">
+    <div class="footer-left">Electrónica Analógica · Proyecto Integrador<br>Ingeniería Electrónica · 2025</div>
+    <div class="footer-right">
+      <div class="ref-item">[1] Sedra &amp; Smith, Microelectronic Circuits, 8th ed., Oxford, 2019.</div>
+      <div class="ref-item">[2] Tompkins, W.J., Biomedical Digital Signal Processing, IEEE Press, 1993.</div>
+      <div class="ref-item">[3] Ries, E., The Lean Startup, Crown Business, 2011.</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
